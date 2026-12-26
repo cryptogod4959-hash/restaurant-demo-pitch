@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+  <rect fill="#FFFDF5" width="800" height="1200"/>
+  <ellipse fill="#FEF9F0" cx="400" cy="600" rx="300" ry="200" stroke="#E8E0D0" stroke-width="2"/>
+  <path fill="#E8A87C" d="M250 550 Q300 400 400 450 Q500 400 550 550 Q500 650 400 600 Q300 650 250 550" opacity="0.8"/>
+  <circle fill="#D47B4A" cx="350" cy="520" r="40"/>
+  <circle fill="#7BA87B" cx="420" cy="580" r="25"/>
+  <circle fill="#D4A843" cx="450" cy="500" r="20"/>
+  <circle fill="#E8A87C" cx="380" cy="600" r="15"/>
+  <circle fill="#D4A843" cx="440" cy="560" r="10"/>
+  <ellipse fill="#D4C8B8" cx="400" cy="700" rx="100" ry="15" opacity="0.3"/>
+  <text x="400" y="1150" font-family="Georgia, serif" font-size="24" fill="#7A7A7A" text-anchor="middle">Dessert Presentation</text>
+</svg>

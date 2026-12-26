@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect fill="#1A1A1A" width="1200" height="630"/>
+  <rect fill="#D4A843" x="0" y="0" width="1200" height="630" opacity="0.05"/>
+  <text x="600" y="280" font-family="Georgia, serif" font-size="72" font-weight="300" fill="#FFFDF5" text-anchor="middle" letter-spacing="-2px">AURA</text>
+  <text x="600" y="340" font-family="Georgia, serif" font-size="24" fill="#D4A843" text-anchor="middle" letter-spacing="4px" text-transform="uppercase">CONTEMPORARY FINE DINING</text>
+  <line x1="500" y1="380" x2="700" y2="380" stroke="#D4A843" stroke-width="2"/>
+  <text x="600" y="430" font-family="Inter, system-ui" font-size="18" fill="#FEF9F0" text-anchor="middle" opacity="0.8">128 Madison Avenue, New York, NY 10016</text>
+  <text x="600" y="460" font-family="Inter, system-ui" font-size="18" fill="#D4A843" text-anchor="middle">+1 (212) 555-0187</text>
+  <circle fill="#D4A843" cx="600" cy="550" r="40" opacity="0.2"/>
+  <text x="600" y="555" font-family="Georgia, serif" font-size="20" fill="#D4A843" text-anchor="middle">★</text>
+</svg>

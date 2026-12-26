@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+  <rect fill="#1A1A1A" width="800" height="1200"/>
+  <ellipse fill="#2D2D2D" cx="400" cy="600" rx="300" ry="200"/>
+  <ellipse fill="#D4A843" cx="400" cy="600" rx="150" ry="100" opacity="0.3"/>
+  <circle fill="#E8A87C" cx="400" cy="550" r="60"/>
+  <circle fill="#7BA87B" cx="350" cy="620" r="30"/>
+  <circle fill="#7BA87B" cx="450" cy="620" r="30"/>
+  <circle fill="#D4A843" cx="380" cy="580" r="15"/>
+  <circle fill="#D4A843" cx="420" cy="580" r="15"/>
+  <ellipse fill="#B8903A" cx="400" cy="680" rx="80" ry="20" opacity="0.5"/>
+  <text x="400" y="1150" font-family="Georgia, serif" font-size="24" fill="#F5D78A" text-anchor="middle">Artistic Plating</text>
+</svg>
