@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Canvas, useThree, useFrame } from '@react-three/fiber';
-import { SpotLight, primitive } from '@react-three/drei';
+import { Canvas, useThree, useFrame, primitive } from '@react-three/fiber';
+import { SpotLight } from '@react-three/drei';
 import { EffectComposer, Bloom, DepthOfField } from '@react-three/postprocessing';
 import { ParticleField } from './ParticleField';
 import { createStudioLights, LightConfig } from '@/lib/three/lights';
@@ -16,9 +16,9 @@ import * as THREE from 'three';
 // ============================================
 function createLightFromConfig(light: LightConfig) {
   switch (light.type) {
-    case 'ambientLight':
+    case 'AmbientLight':
       return new THREE.AmbientLight(light.color, light.intensity);
-    case 'directionalLight': {
+    case 'DirectionalLight': {
       const l = new THREE.DirectionalLight(light.color, light.intensity);
       if (light.position) l.position.set(...light.position);
       if (light.castShadow) l.castShadow = true;
@@ -40,7 +40,7 @@ function createLightFromConfig(light: LightConfig) {
       }
       return l;
     }
-    case 'pointLight': {
+    case 'PointLight': {
       const l = new THREE.PointLight(light.color, light.intensity, light.distance ?? 20, light.decay ?? 2);
       if (light.position) l.position.set(...light.position);
       return l;
@@ -51,7 +51,7 @@ function createLightFromConfig(light: LightConfig) {
       if (light.target) l.target.position.set(...light.target);
       return l;
     }
-    case 'hemisphereLight': {
+    case 'HemisphereLight': {
       const l = new THREE.HemisphereLight(light.color, light.groundColor, light.intensity);
       if (light.position) l.position.set(...light.position);
       return l;
@@ -74,22 +74,19 @@ function Centerpiece({ reducedMotion }: { reducedMotion: boolean }) {
     const time = state.clock.getElapsedTime();
     const scrollFactor = progress * 2;
 
-    // Subtle floating animation
     groupRef.current.position.y = Math.sin(time * 0.5) * 0.3 + scrollFactor * -1.5;
     groupRef.current.rotation.y = time * 0.05;
     groupRef.current.rotation.x = Math.sin(time * 0.3) * 0.05;
 
-    // Scale based on scroll
     const scale = 1 - scrollFactor * 0.15;
     groupRef.current.scale.setScalar(Math.max(scale, 0.5));
   });
 
   return (
     <group ref={groupRef} position={[0, 0, 0]}>
-      {/* Outer ring - brass/gold */}
       <mesh
-        castShadow
-        receiveShadow
+        castShadow={true}
+        receiveShadow={true}
         position={[0, 0, 0]}
         rotation={[-Math.PI / 2, 0, 0]}
       >
@@ -104,10 +101,9 @@ function Centerpiece({ reducedMotion }: { reducedMotion: boolean }) {
         />
       </mesh>
 
-      {/* Middle ring - darker gold */}
       <mesh
-        castShadow
-        receiveShadow
+        castShadow={true}
+        receiveShadow={true}
         position={[0, 0.2, 0]}
         rotation={[-Math.PI / 2, 0, 0]}
       >
@@ -122,10 +118,9 @@ function Centerpiece({ reducedMotion }: { reducedMotion: boolean }) {
         />
       </mesh>
 
-      {/* Inner sphere - warm glow */}
       <mesh
-        castShadow
-        receiveShadow
+        castShadow={true}
+        receiveShadow={true}
         position={[0, 0.4, 0]}
         scale={0.6}
       >
@@ -142,7 +137,6 @@ function Centerpiece({ reducedMotion }: { reducedMotion: boolean }) {
         />
       </mesh>
 
-      {/* Floating particles around centerpiece */}
       <CenterpieceParticles />
     </group>
   );
@@ -172,7 +166,7 @@ function CenterpieceParticles() {
       sizes[i] = 0.02 + Math.random() * 0.05;
       phases[i] = Math.random() * Math.PI * 2;
 
-      const hue = 45 + Math.random() * 15; // Gold to amber
+      const hue = 45 + Math.random() * 15;
       const color = new THREE.Color().setHSL(hue / 360, 0.8, 0.6 + Math.random() * 0.3);
       colors[i * 3] = color.r;
       colors[i * 3 + 1] = color.g;
@@ -242,7 +236,6 @@ const centerpieceParticleFragment = `
 function VolumetricLights() {
   return (
     <>
-      {/* Main god ray */}
       <mesh position={[0, 8, -5]} rotation={[-Math.PI / 3, 0, 0]} scale={[4, 15, 4]}>
         <coneGeometry args={[1, 0, 1, 32, 1, true]} />
         <meshBasicMaterial
@@ -254,7 +247,6 @@ function VolumetricLights() {
         />
       </mesh>
 
-      {/* Secondary light shafts */}
       <mesh position={[-6, 6, 3]} rotation={[-Math.PI / 4, 0.5, 0]} scale={[2, 12, 2]}>
         <coneGeometry args={[1, 0, 1, 16, 1, true]} />
         <meshBasicMaterial color="#FFD48A" transparent opacity={0.02} side={2} depthWrite={false} />
@@ -391,7 +383,6 @@ export function SceneContent({
   const { camera } = useThree();
   const { progress } = useScroll();
 
-  // Camera follow with lerp
   useFrame(() => {
     if (reducedMotion) return;
 
@@ -402,14 +393,12 @@ export function SceneContent({
     camera.position.lerp(new THREE.Vector3(targetX, targetY, targetZ), 0.05);
     camera.lookAt(0, Math.sin(progress * Math.PI) * 2, 0);
 
-    // Dynamic FOV based on scroll
     if ('fov' in camera) {
       camera.fov = THREE.MathUtils.lerp(50, 35, progress * 0.5);
       camera.updateProjectionMatrix();
     }
   });
 
-  // Initialize camera
   useEffect(() => {
     camera.position.set(cameraPosition.x, cameraPosition.y, cameraPosition.z);
     camera.lookAt(0, 0, 0);
@@ -437,25 +426,19 @@ export function SceneContent({
 
   return (
     <>
-      {/* Studio Lights */}
       {lights.map((light: LightConfig, i) => (
         <primitive key={`light-${i}`} object={createLightFromConfig(light)} />
       ))}
 
-      {/* Volumetric Light Shafts */}
       <VolumetricLights />
 
-      {/* Centerpiece */}
       <Centerpiece reducedMotion={reducedMotion} />
 
-      {/* Background Particle Field */}
       <ParticleField progress={progress} />
 
-      {/* Ambient Floating Particles */}
       <AmbientParticles progress={progress} />
 
-      {/* Subtle ground plane for shadows */}
-      <mesh position={[0, -5, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow scale={100}>
+      <mesh position={[0, -5, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow={true} scale={100}>
         <planeGeometry />
         <meshPhysicalMaterial
           color="#0D0C0B"
@@ -505,7 +488,6 @@ export function Scene({
   );
 }
 
-// With post-processing for production
 export function SceneWithPostProcessing({
   reducedMotion = false,
   scrollProgress = 0,
